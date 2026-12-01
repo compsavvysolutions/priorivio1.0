@@ -13,7 +13,14 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
         with: { gradle-version: 8.9 }
       - name: Unit tests
-        run: gradle :app:testDebugUnitTest --stacktrace
+        run: gradle :app:testDebugUnitTest --stacktrace --console=plain
+      - name: Upload test report on failure
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: test-reports
+          path: app/build/reports/tests/
+          if-no-files-found: ignore
       - name: Build debug APK
         run: gradle :app:assembleDebug --stacktrace
       - uses: actions/upload-artifact@v5
